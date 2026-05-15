@@ -1,0 +1,24 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.vscode/
+*.code-workspace
+
+# Dependencies
+.nuget/
+
+# Runtime
+*.runtimeconfig.json
+*.deps.json
+*.staticwebassets.*

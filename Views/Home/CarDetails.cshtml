@@ -1,0 +1,38 @@
+@model PorscheSite.Models.CarDetailsViewModel
+
+<section class="car-details-page">
+    <h1 class="car-details-title">@Model.CarName</h1>
+
+    <div class="car-details-image-wrapper">
+        <img src="~/images/@Model.ImageFile" alt="@Model.CarName" class="car-details-img" />
+    </div>
+
+    <div class="car-details-cards">
+        <div class="creator-card car-info-card">
+            <div class="creator-content">
+                <h3 class="creator-name"
+                    data-en="Features"
+                    data-bg="Характеристики">Features</h3>
+                <p class="creator-desc"
+                   data-en="@Model.FeaturesEn"
+                   data-bg="@Model.FeaturesBg">@Model.FeaturesEn</p>
+            </div>
+        </div>
+        <div class="creator-card car-info-card">
+            <div class="creator-content">
+                <h3 class="creator-name"
+                    data-en="Benefits"
+                    data-bg="Предимства">Benefits</h3>
+                <p class="creator-desc"
+                   data-en="@Model.BenefitsEn"
+                   data-bg="@Model.BenefitsBg">@Model.BenefitsEn</p>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 3rem;">
+        <a href="/" class="back-link"
+           data-en="← Back to Fleet"
+           data-bg="← Обратно към автопарка">← Back to Fleet</a>
+    </div>
+</section>

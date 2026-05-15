@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche | The Ultimate Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/styles.css">
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+
+    <!-- Preloader (only on home page) -->
+    @if (ViewContext.RouteData.Values["action"]?.ToString() == "Index" &&
+         ViewContext.RouteData.Values["controller"]?.ToString() == "Home")
+    {
+        <div class="preloader">
+            <h1 class="preloader-text">PORSCHE</h1>
+        </div>
+    }
+
+    <!-- Navigation -->
+    <header class="header">
+        <a asp-controller="Home" asp-action="Index" class="logo">PORSCHE</a>
+        <div style="position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;">
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <a asp-controller="Account" asp-action="Dashboard" class="auth-link" style="color: var(--color-text); text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">DASHBOARD</a>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
+                    <button type="submit" class="auth-link" style="background: transparent; border: 1px solid var(--color-text); color: var(--color-text); padding: 0.4rem 0.8rem; font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">LOGOUT</button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="auth-link" style="color: var(--color-text); text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">LOGIN</a>
+            }
+            <button class="lang-toggle" aria-label="Toggle Language">BG</button>
+            <button class="burger-menu" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <div class="slide-menu">
+        <a asp-controller="Home" asp-action="Index" class="menu-link" data-en="HOME" data-bg="НАЧАЛО">HOME</a>
+        <a href="/#models" class="menu-link" data-en="CARS" data-bg="АВТОМОБИЛИ">CARS</a>
+        <a href="/#creators" class="menu-link" data-en="CREATORS" data-bg="СЪЗДАТЕЛИ">CREATORS</a>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <a asp-controller="Account" asp-action="Dashboard" class="menu-link" data-en="DASHBOARD" data-bg="ТАБЛО">DASHBOARD</a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="menu-link" data-en="LOGIN" data-bg="ВХОД">LOGIN</a>
+            <a asp-controller="Account" asp-action="Register" class="menu-link" data-en="SIGN UP" data-bg="РЕГИСТРАЦИЯ">SIGN UP</a>
+        }
+    </div>
+
+    @RenderBody()
+
+    <script src="~/js/script.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

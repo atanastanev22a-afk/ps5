@@ -1,0 +1,133 @@
+@model List<CarWithCommentsViewModel>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1503376713919-8669438992e1?auto=format&fit=crop&q=80&w=2000');"></div>
+    <div class="hero-content">
+        <h1 class="hero-title reveal-text" data-en="Unleash" data-bg="Освободи">Unleash</h1>
+        <h1 class="hero-title reveal-text delay-1" data-en="The Beast." data-bg="Звяра.">The Beast.</h1>
+        <p class="hero-subtitle reveal-text delay-2" data-en="Experience engineering perfection." data-bg="Изживей инженерното съвършенство.">Experience engineering perfection.</p>
+    </div>
+    <div class="hero-car">
+        <img src="~/images/car1.png" alt="Porsche Car" class="car-image" id="carImage">
+        <button class="car-nav-btn car-nav-left" aria-label="Previous car">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="car-nav-btn car-nav-right" aria-label="Next car">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+    </div>
+    <div class="scroll-indicator" data-en="Scroll to discover" data-bg="Превърти, за да откриеш">Scroll to discover</div>
+</section>
+
+<!-- The Fleet Section -->
+<section id="models" class="fleet">
+    <h2 class="section-title fade-up" data-en="The Fleet" data-bg="Автопаркът">The Fleet</h2>
+    <div class="fleet-container">
+        @foreach (var car in Model)
+        {
+            <div class="fleet-card" id="car-@car.CarId">
+                <div class="fleet-image-wrapper">
+                    <img src="~/images/@car.ImageFile" alt="@car.CarName">
+                    <a href="/Home/CarDetails/@car.CarId" class="fab-btn"
+                       data-en="See features and benefits"
+                       data-bg="Вижте характеристики и предимства">See features and benefits</a>
+                </div>
+                <div class="fleet-info">
+                    <p data-en="@car.CarName" data-bg="@car.CarName">@car.CarName</p>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="car-comments" style="padding: 1rem 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <!-- Existing Comments -->
+                    @if (car.Comments.Any())
+                    {
+                        <div style="margin-bottom: 1rem;">
+                            @foreach (var comment in car.Comments)
+                            {
+                                <div style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                    <span style="color: var(--color-accent); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">@comment.AuthorName</span>
+                                    <span style="color: var(--color-silver); font-size: 0.7rem; margin-left: 0.5rem;">@comment.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                                    <p style="color: var(--color-text); font-size: 0.9rem; margin-top: 0.3rem; line-height: 1.4;">@comment.Text</p>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p style="color: var(--color-silver); font-size: 0.8rem; font-style: italic; margin-bottom: 1rem;" data-en="No comments yet. Be the first!" data-bg="Все още няма коментари. Бъди първият!">No comments yet. Be the first!</p>
+                    }
+
+                    <!-- Comment Form (only for logged-in users) -->
+                    @if (User.Identity?.IsAuthenticated ?? false)
+                    {
+                        <form asp-controller="Home" asp-action="PostComment" method="post" style="display: flex; gap: 0.5rem; align-items: flex-start;">
+                            <input type="hidden" name="CarId" value="@car.CarId" />
+                            <textarea name="Text" placeholder="Write a comment..." required maxlength="1000"
+                                      style="flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); color: var(--color-text); padding: 0.6rem; font-family: var(--font-main); font-size: 0.85rem; resize: vertical; min-height: 40px; max-height: 120px; border-radius: 2px;"></textarea>
+                            <button type="submit"
+                                    style="background: var(--color-accent); color: white; border: none; padding: 0.6rem 1.2rem; font-family: var(--font-heading); font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: opacity 0.3s; white-space: nowrap;">POST</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login"
+                           style="display: inline-block; color: var(--color-accent); font-size: 0.8rem; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-heading);"
+                           data-en="Log in to comment" data-bg="Влез, за да коментираш">Log in to comment</a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Creators Section -->
+<section id="creators" class="creators">
+    <h2 class="creators-title" data-en="CREATORS OF THIS PROJECT" data-bg="СЪЗДАТЕЛИ НА ПРОЕКТА">CREATORS OF THIS PROJECT</h2>
+    <div class="creators-cards">
+        <div class="creator-card">
+            <div class="creator-content">
+<h3 class="creator-name" data-en="Denis Uichev" data-bg="Денис Уйчев">Denis Uichev</h3>
+                 <p class="creator-desc" data-en="Documentation" data-bg="Документация">Documentation</p>
+            </div>
+        </div>
+        <div class="creator-card">
+            <div class="creator-content">
+<h3 class="creator-name" data-en="Atanas Tanev" data-bg="Атанас Танев">Atanas Tanev</h3>
+                 <p class="creator-desc" data-en="Code" data-bg="Код">Code</p>
+            </div>
+        </div>
+        <div class="creator-card">
+            <div class="creator-content">
+<h3 class="creator-name" data-en="Daniel Georgiev" data-bg="Даниел Георгиев">Daniel Georgiev</h3>
+                 <p class="creator-desc" data-en="Documentation" data-bg="Документация">Documentation</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <a href="#" class="logo">PORSCHE</a>
+    <p data-en="&copy; 2026 Porsche Experiences. All rights reserved." data-bg="&copy; 2026 Porsche Experiences. Всички права запазени.">&copy; 2026 Porsche Experiences. All rights reserved.</p>
+</footer>
+
+@section Scripts {
+    <script>
+        // Fix image paths for the car toggle in hero
+        const carImages = ['/images/car1.png', '/images/car2.png', '/images/car3.png'];
+        let currentCarIndex = 0;
+        const carImage = document.getElementById('carImage');
+
+        document.querySelectorAll('.car-nav-btn').forEach(btn => {
+            // Remove old listeners by cloning
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+
+            newBtn.addEventListener('click', () => {
+                currentCarIndex = (currentCarIndex + 1) % carImages.length;
+                carImage.src = carImages[currentCarIndex];
+            });
+        });
+    </script>
+}
